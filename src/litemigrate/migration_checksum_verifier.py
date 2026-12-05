@@ -1,5 +1,6 @@
 import hashlib
 
+
 class MigrationChecksumVerifier:
     @staticmethod
     def verify(script_content: str, recorded_sha256: str) -> bool:

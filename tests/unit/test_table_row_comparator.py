@@ -1,5 +1,7 @@
 import sqlite3
+
 from litemigrate.table_row_comparator import TableRowComparator
+
 
 def test_table_row_comparator():
     conn = sqlite3.connect(":memory:")

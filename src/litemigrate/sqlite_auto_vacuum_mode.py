@@ -1,5 +1,6 @@
 import sqlite3
 
+
 class SqliteAutoVacuumMode:
     NONE = 0
     FULL = 1

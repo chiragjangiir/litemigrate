@@ -1,5 +1,7 @@
 import sqlite3
+
 from litemigrate.sqlite_collation_needed_handler import SqliteCollationNeededHandler
+
 
 def test_collation_needed():
     conn = sqlite3.connect(":memory:")

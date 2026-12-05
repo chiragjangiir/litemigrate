@@ -1,5 +1,6 @@
 from typing import Set
 
+
 class ForeignKeyActionValidator:
     ACTIONS: Set[str] = {"NO ACTION", "RESTRICT", "SET NULL", "SET DEFAULT", "CASCADE"}
 

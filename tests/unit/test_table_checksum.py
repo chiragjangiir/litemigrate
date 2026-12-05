@@ -1,5 +1,7 @@
 import sqlite3
+
 from litemigrate.checksum_verify import verify_table_row_checksum
+
 
 def test_verify_table_row_checksum():
     conn = sqlite3.connect(":memory:")

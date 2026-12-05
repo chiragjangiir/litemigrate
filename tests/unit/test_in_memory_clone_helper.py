@@ -1,5 +1,7 @@
 import sqlite3
+
 from litemigrate.in_memory_clone_helper import clone_to_memory
+
 
 def test_clone_to_memory():
     src = sqlite3.connect(":memory:")

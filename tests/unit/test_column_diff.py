@@ -1,5 +1,6 @@
 from litemigrate.column_diff import compute_column_alteration_diff
 
+
 def test_compute_column_alteration_diff():
     before = ["id", "title", "legacy_notes"]
     after = ["id", "title", "updated_notes", "created_at"]

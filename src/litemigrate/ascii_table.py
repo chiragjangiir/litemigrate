@@ -1,6 +1,7 @@
 """Lightweight ASCII table formatter."""
 from __future__ import annotations
 
+
 def format_ascii_table(headers: list[str], rows: list[list[str]]) -> str:
     cols = len(headers)
     widths = [len(h) for h in headers]

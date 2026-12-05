@@ -1,6 +1,7 @@
 from datetime import datetime, timezone
 from typing import Optional
 
+
 class SqliteDatetimeParser:
     @staticmethod
     def parse_to_epoch(dt_str: str) -> Optional[int]:

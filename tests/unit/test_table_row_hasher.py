@@ -1,5 +1,7 @@
 import sqlite3
+
 from litemigrate.table_row_hasher import TableRowHasher
+
 
 def test_hash_rows():
     conn = sqlite3.connect(":memory:")

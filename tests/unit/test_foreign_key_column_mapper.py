@@ -1,5 +1,7 @@
 import sqlite3
+
 from litemigrate.foreign_key_column_mapper import ForeignKeyColumnMapper
+
 
 def test_foreign_key_column_mapper():
     conn = sqlite3.connect(":memory:")

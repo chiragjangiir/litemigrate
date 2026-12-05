@@ -1,6 +1,7 @@
 import sqlite3
 from typing import List
 
+
 class SqliteStatsTableChecker:
     @staticmethod
     def available_stat_tables(conn: sqlite3.Connection) -> List[str]:

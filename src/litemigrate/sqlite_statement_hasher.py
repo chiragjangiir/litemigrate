@@ -1,6 +1,7 @@
 import hashlib
 import re
 
+
 class SqliteStatementHasher:
     @staticmethod
     def hash_statement(sql: str) -> str:

@@ -1,4 +1,10 @@
-def bulk_insert(conn, table_name, records):
+import sqlite3
+from typing import Any, Mapping, Sequence
+
+
+def bulk_insert(
+    conn: sqlite3.Connection, table_name: str, records: Sequence[Mapping[str, Any]]
+) -> int:
     if not records:
         return 0
     columns = list(records[0].keys())

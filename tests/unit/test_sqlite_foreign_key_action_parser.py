@@ -1,5 +1,7 @@
 import sqlite3
+
 from litemigrate.sqlite_foreign_key_action_parser import SqliteForeignKeyActionParser
+
 
 def test_fk_actions():
     conn = sqlite3.connect(":memory:")

@@ -1,6 +1,7 @@
 import sqlite3
 from typing import List
 
+
 class SqliteIndexInfoParser:
     @staticmethod
     def get_indexed_columns(conn: sqlite3.Connection, index_name: str) -> List[str]:

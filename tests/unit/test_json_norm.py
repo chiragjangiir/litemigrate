@@ -1,4 +1,5 @@
 import unittest
+
 from litemigrate.json_norm import canonicalize_json
 
 

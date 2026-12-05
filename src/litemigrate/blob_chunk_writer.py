@@ -1,4 +1,5 @@
-from typing import Generator, BinaryIO
+from typing import BinaryIO, Generator
+
 
 class BlobChunkWriter:
     @staticmethod

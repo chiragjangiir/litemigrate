@@ -1,6 +1,7 @@
 import sqlite3
 from typing import Dict
 
+
 class SqliteTableColumnTypes:
     @staticmethod
     def get_column_types(conn: sqlite3.Connection, table_name: str) -> Dict[str, str]:

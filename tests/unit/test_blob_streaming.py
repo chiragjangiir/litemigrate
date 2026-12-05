@@ -1,5 +1,7 @@
 import sqlite3
+
 from litemigrate.blob_streaming import read_blob_chunked
+
 
 def test_read_blob():
     conn = sqlite3.connect(":memory:")

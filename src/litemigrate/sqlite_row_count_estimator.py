@@ -1,5 +1,6 @@
 import sqlite3
 
+
 class SqliteRowCountEstimator:
     @staticmethod
     def fast_count_estimate(conn: sqlite3.Connection, table_name: str) -> int:
@@ -12,4 +13,4 @@ class SqliteRowCountEstimator:
                 if parts and parts[0].isdigit():
                     return int(parts[0])
         cnt_cur = conn.execute(f'SELECT count(*) FROM "{table_name}";')
-        return cnt_cur.fetchone()[0]
+        return int(cnt_cur.fetchone()[0])

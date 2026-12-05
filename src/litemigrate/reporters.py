@@ -4,8 +4,6 @@ Report rendering utilities for human-readable and CI/CD step summary outputs.
 
 from __future__ import annotations
 
-from typing import Any
-
 
 def render_markdown_summary(
     verdict: str,

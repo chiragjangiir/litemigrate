@@ -1,5 +1,7 @@
 import unittest
+
 from litemigrate.sql_splitter import split_sql_statements
+
 
 class TestSqlSplitter(unittest.TestCase):
     def test_splits_multiple_statements(self):

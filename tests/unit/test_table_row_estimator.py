@@ -1,5 +1,7 @@
 import sqlite3
+
 from litemigrate.table_row_estimator import estimate_table_rows
+
 
 def test_estimate_rows():
     conn = sqlite3.connect(":memory:")

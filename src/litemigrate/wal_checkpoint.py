@@ -1,6 +1,7 @@
 """WAL auto-checkpoint and truncation utility."""
 import sqlite3
-from typing import Dict, Any
+from typing import Any, Dict
+
 
 def wal_checkpoint_truncate(conn: sqlite3.Connection) -> Dict[str, Any]:
     cur = conn.cursor()

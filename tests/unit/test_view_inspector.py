@@ -1,5 +1,7 @@
 import sqlite3
+
 from litemigrate.view_inspector import list_views
+
 
 def test_list_views():
     conn = sqlite3.connect(":memory:")

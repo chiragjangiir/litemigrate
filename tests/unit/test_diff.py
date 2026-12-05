@@ -1,4 +1,5 @@
 import unittest
+
 from litemigrate.diff import SchemaDiff
 
 

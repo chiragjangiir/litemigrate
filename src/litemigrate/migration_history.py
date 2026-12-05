@@ -1,4 +1,7 @@
-def init_history_table(conn):
+import sqlite3
+
+
+def init_history_table(conn: sqlite3.Connection) -> bool:
     conn.execute("""
     CREATE TABLE IF NOT EXISTS _litemigrate_history (
         version TEXT PRIMARY KEY,
@@ -8,5 +11,9 @@ def init_history_table(conn):
     """)
     return True
 
-def record_migration(conn, version, checksum):
-    conn.execute("INSERT OR REPLACE INTO _litemigrate_history (version, checksum) VALUES (?, ?);", (version, checksum))
+
+def record_migration(conn: sqlite3.Connection, version: str, checksum: str) -> None:
+    conn.execute(
+        "INSERT OR REPLACE INTO _litemigrate_history (version, checksum) VALUES (?, ?);",
+        (version, checksum),
+    )

@@ -1,5 +1,7 @@
 import sqlite3
+
 from litemigrate.sqlite_primary_key_order import SqlitePrimaryKeyOrder
+
 
 def test_pk_order():
     conn = sqlite3.connect(":memory:")

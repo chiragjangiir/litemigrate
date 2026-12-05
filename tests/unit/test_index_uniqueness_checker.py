@@ -1,5 +1,7 @@
 import sqlite3
+
 from litemigrate.index_uniqueness_checker import IndexUniquenessChecker
+
 
 def test_index_uniqueness():
     conn = sqlite3.connect(":memory:")

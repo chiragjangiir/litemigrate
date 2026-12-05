@@ -1,6 +1,7 @@
 import re
 from typing import Dict
 
+
 class TableCollateParser:
     @classmethod
     def parse_collations(cls, ddl: str) -> Dict[str, str]:

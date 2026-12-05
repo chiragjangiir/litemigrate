@@ -1,9 +1,11 @@
-import unittest
-import tempfile
 import sqlite3
+import tempfile
+import unittest
 from pathlib import Path
+
 from litemigrate.engine import LiteMigrateEngine
 from litemigrate.models import ValidationVerdict
+
 
 class TestTriggerPatterns(unittest.TestCase):
     def test_trigger_audit_migration(self):

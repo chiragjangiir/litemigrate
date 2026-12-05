@@ -1,5 +1,7 @@
 import unittest
+
 from litemigrate.cli import create_parser
+
 
 class TestCliQuiet(unittest.TestCase):
     def test_quiet_flag_parsed(self):

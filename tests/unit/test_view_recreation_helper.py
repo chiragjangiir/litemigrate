@@ -1,5 +1,7 @@
 import sqlite3
+
 from litemigrate.view_recreation_helper import ViewRecreationHelper
+
 
 def test_view_recreation():
     conn = sqlite3.connect(":memory:")

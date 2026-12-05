@@ -1,5 +1,7 @@
 import sqlite3
+
 from litemigrate.pragma_wal_autocheckpoint import PragmaWalAutocheckpoint
+
 
 def test_wal_autocheckpoint():
     conn = sqlite3.connect(":memory:")

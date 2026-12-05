@@ -1,6 +1,7 @@
 """Explain Query Plan utilities for migration verification."""
 import sqlite3
-from typing import List, Dict, Any
+from typing import Any, Dict, List
+
 
 def explain_query_plan(conn: sqlite3.Connection, query: str) -> List[Dict[str, Any]]:
     cur = conn.cursor()

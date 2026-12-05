@@ -1,5 +1,6 @@
 from litemigrate.validators import validate_identifier_strict
 
+
 def test_valid_identifiers():
     assert validate_identifier_strict("users") is True
     assert validate_identifier_strict("user_accounts_v2") is True

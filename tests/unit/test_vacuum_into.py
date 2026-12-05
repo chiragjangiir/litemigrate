@@ -1,5 +1,7 @@
 import sqlite3
+
 from litemigrate.vacuum_into import safe_vacuum_into
+
 
 def test_safe_vacuum_into(tmp_path):
     conn = sqlite3.connect(":memory:")

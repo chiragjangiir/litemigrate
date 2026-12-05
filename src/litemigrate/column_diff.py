@@ -1,5 +1,6 @@
 """Schema column difference calculator."""
-from typing import List, Dict, Any
+from typing import Dict, List
+
 
 def compute_column_alteration_diff(cols_before: List[str], cols_after: List[str]) -> Dict[str, List[str]]:
     set_b = set(cols_before)

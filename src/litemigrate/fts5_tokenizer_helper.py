@@ -1,5 +1,6 @@
 from typing import List, Optional
 
+
 class Fts5TokenizerHelper:
     @staticmethod
     def build_tokenizer_clause(name: str, args: Optional[List[str]] = None) -> str:
