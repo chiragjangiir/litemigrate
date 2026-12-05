@@ -1,5 +1,7 @@
 import sqlite3
+
 from litemigrate.query_timeout_handler import QueryTimeoutHandler
+
 
 def test_query_timeout_install():
     conn = sqlite3.connect(":memory:")

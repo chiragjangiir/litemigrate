@@ -1,5 +1,6 @@
 from litemigrate.sql_comment_stripper import strip_sql_comments
 
+
 def test_strip_comments():
     sql = """
     -- initial schema

@@ -1,5 +1,7 @@
 import sqlite3
+
 from litemigrate.schema_compare import compare_tables
+
 
 def test_compare_tables():
     c1 = sqlite3.connect(":memory:")

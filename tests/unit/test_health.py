@@ -1,6 +1,8 @@
-import unittest
 import sqlite3
+import unittest
+
 from litemigrate.health import check_database_health
+
 
 class TestHealth(unittest.TestCase):
     def test_quick_check_passes_on_healthy_db(self):

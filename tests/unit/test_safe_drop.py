@@ -1,5 +1,7 @@
 import pytest
+
 from litemigrate.safe_drop import generate_safe_table_drop
+
 
 def test_generate_safe_table_drop():
     sql = generate_safe_table_drop("users")

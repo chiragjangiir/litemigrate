@@ -1,5 +1,7 @@
 import sqlite3
+
 from litemigrate.sqlite_recursive_trigger_guard import SqliteRecursiveTriggerGuard
+
 
 def test_recursive_triggers():
     conn = sqlite3.connect(":memory:")

@@ -1,5 +1,7 @@
 import io
+
 from litemigrate.blob_chunk_writer import BlobChunkWriter
+
 
 def test_blob_chunk_writer():
     data = b"abcdefghij" * 100

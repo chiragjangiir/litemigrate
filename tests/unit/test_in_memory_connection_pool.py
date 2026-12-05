@@ -1,5 +1,6 @@
 from litemigrate.in_memory_connection_pool import InMemoryConnectionPool
 
+
 def test_shared_memory_pool():
     pool = InMemoryConnectionPool()
     c1 = pool.get_shared_memory_connection("test_db")

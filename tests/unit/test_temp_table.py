@@ -1,5 +1,6 @@
 from litemigrate.temp_table import generate_temp_table_migration_sql
 
+
 def test_generate_temp_table_migration_sql():
     sql = generate_temp_table_migration_sql("orders", ["id", "user_id", "total"])
     assert 'ALTER TABLE "orders" RENAME TO "orders__old_backup";' in sql

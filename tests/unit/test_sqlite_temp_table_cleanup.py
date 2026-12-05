@@ -1,5 +1,7 @@
 import sqlite3
+
 from litemigrate.sqlite_temp_table_cleanup import SqliteTempTableCleanup
+
 
 def test_temp_cleanup():
     conn = sqlite3.connect(":memory:")

@@ -1,5 +1,7 @@
 import sqlite3
+
 from litemigrate.pragma_defer_foreign_keys import PragmaDeferForeignKeys
+
 
 def test_defer_foreign_keys():
     conn = sqlite3.connect(":memory:")

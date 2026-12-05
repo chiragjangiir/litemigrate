@@ -1,5 +1,7 @@
 import unittest
+
 from litemigrate.bench_harness import run_profiled_execution
+
 
 class TestBenchHarness(unittest.TestCase):
     def test_measures_execution_times(self):

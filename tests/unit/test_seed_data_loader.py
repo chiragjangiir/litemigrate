@@ -1,5 +1,7 @@
 import sqlite3
+
 from litemigrate.seed_data_loader import bulk_insert
+
 
 def test_bulk_insert():
     conn = sqlite3.connect(":memory:")

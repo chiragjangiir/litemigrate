@@ -1,5 +1,7 @@
 import sqlite3
+
 from litemigrate.sqlite_temp_table_guard import SqliteTempTableGuard
+
 
 def test_temp_table_guard():
     conn = sqlite3.connect(":memory:")

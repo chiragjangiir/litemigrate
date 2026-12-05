@@ -1,6 +1,9 @@
 import sqlite3
+
 import pytest
+
 from litemigrate.schema_version_guard import SchemaVersionGuard
+
 
 def test_schema_version_guard():
     conn = sqlite3.connect(":memory:")

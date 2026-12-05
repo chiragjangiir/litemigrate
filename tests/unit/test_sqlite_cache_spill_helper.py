@@ -1,5 +1,7 @@
 import sqlite3
+
 from litemigrate.sqlite_cache_spill_helper import SqliteCacheSpillHelper
+
 
 def test_cache_spill():
     conn = sqlite3.connect(":memory:")

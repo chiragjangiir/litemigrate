@@ -1,5 +1,7 @@
 import sqlite3
+
 from litemigrate.batch_row_inserter import BatchRowInserter
+
 
 def test_batch_inserter():
     conn = sqlite3.connect(":memory:")

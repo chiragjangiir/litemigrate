@@ -1,5 +1,7 @@
 import sqlite3
+
 from litemigrate.sqlite_transaction_savepoint_stack import SqliteTransactionSavepointStack
+
 
 def test_savepoint_stack():
     conn = sqlite3.connect(":memory:")
