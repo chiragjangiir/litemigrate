@@ -1,5 +1,6 @@
 from typing import Dict, List, Set
 
+
 class ViewCircularDependencyDetector:
     @staticmethod
     def detect_cycles(graph: Dict[str, List[str]]) -> bool:

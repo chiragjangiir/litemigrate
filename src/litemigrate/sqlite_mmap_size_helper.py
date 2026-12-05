@@ -1,5 +1,6 @@
 import sqlite3
 
+
 class SqliteMmapSizeHelper:
     @staticmethod
     def set_mmap_size(conn: sqlite3.Connection, size_bytes: int) -> int:

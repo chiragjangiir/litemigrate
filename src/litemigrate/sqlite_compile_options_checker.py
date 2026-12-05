@@ -1,6 +1,7 @@
 import sqlite3
 from typing import Set
 
+
 class SqliteCompileOptionsChecker:
     @staticmethod
     def get_compile_options(conn: sqlite3.Connection) -> Set[str]:

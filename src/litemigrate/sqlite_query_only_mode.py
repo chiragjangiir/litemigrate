@@ -1,5 +1,6 @@
 import sqlite3
 
+
 class SqliteQueryOnlyMode:
     @staticmethod
     def set_query_only(conn: sqlite3.Connection, enabled: bool = True) -> bool:

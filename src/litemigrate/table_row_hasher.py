@@ -1,6 +1,7 @@
 import hashlib
 import sqlite3
 
+
 class TableRowHasher:
     @staticmethod
     def hash_rows(conn: sqlite3.Connection, table_name: str, order_by: str) -> str:

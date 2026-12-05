@@ -1,5 +1,6 @@
 from typing import Optional
 
+
 class ColumnDefaultEvaluator:
     @staticmethod
     def is_dynamic_default(default_expr: Optional[str]) -> bool:

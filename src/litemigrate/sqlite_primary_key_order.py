@@ -1,6 +1,7 @@
 import sqlite3
 from typing import List
 
+
 class SqlitePrimaryKeyOrder:
     @staticmethod
     def get_pk_columns(conn: sqlite3.Connection, table_name: str) -> List[str]:

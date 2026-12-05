@@ -1,6 +1,7 @@
 import sqlite3
 from typing import List
 
+
 class DatabasePageIntegrityChecker:
     @staticmethod
     def check_integrity(conn: sqlite3.Connection, max_errors: int = 100) -> List[str]:

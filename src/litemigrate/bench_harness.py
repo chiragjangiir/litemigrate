@@ -1,7 +1,9 @@
 """Automated benchmark harness for shadow migration profiling."""
 from __future__ import annotations
+
 import time
-from typing import Callable, Any
+from typing import Any, Callable
+
 
 def run_profiled_execution(name: str, fn: Callable[[], Any], iterations: int = 3) -> dict[str, Any]:
     times = []

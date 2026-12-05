@@ -1,5 +1,6 @@
 import re
 
+
 class MigrationFilenameSanitizer:
     @staticmethod
     def format_migration_name(version: int, description: str) -> str:

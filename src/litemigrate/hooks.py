@@ -1,6 +1,7 @@
 """Lifecycle hooks registry for migration phases."""
 from __future__ import annotations
-from typing import Callable, Any
+
+from typing import Any, Callable
 
 HookFn = Callable[[str, dict[str, Any]], None]
 

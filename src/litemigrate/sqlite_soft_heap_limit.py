@@ -1,5 +1,6 @@
 import sqlite3
 
+
 class SqliteSoftHeapLimit:
     @staticmethod
     def set_limit_bytes(conn: sqlite3.Connection, limit_bytes: int) -> int:

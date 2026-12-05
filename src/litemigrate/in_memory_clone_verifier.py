@@ -1,6 +1,7 @@
 import sqlite3
 from typing import List
 
+
 class InMemoryCloneVerifier:
     @staticmethod
     def verify_tables_match(conn_src: sqlite3.Connection, conn_dest: sqlite3.Connection, tables: List[str]) -> bool:

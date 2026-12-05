@@ -1,6 +1,7 @@
 import sqlite3
 from typing import List
 
+
 class BatchStatementRunner:
     @staticmethod
     def execute_script(conn: sqlite3.Connection, statements: List[str]) -> int:

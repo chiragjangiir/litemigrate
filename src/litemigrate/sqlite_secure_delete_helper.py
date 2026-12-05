@@ -1,5 +1,6 @@
 import sqlite3
 
+
 class SqliteSecureDeleteHelper:
     @staticmethod
     def set_secure_delete(conn: sqlite3.Connection, enabled: bool = True) -> bool:

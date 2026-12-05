@@ -1,5 +1,6 @@
 from typing import Dict, List, Set
 
+
 class ForeignKeyCycleDetector:
     @staticmethod
     def has_cycles(dependency_graph: Dict[str, List[str]]) -> bool:

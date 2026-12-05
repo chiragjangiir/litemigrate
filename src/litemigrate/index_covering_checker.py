@@ -1,5 +1,6 @@
 from typing import List, Set
 
+
 class IndexCoveringChecker:
     @staticmethod
     def is_covering(indexed_columns: List[str], projected_columns: List[str]) -> bool:

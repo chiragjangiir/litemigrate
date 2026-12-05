@@ -1,6 +1,7 @@
 import sqlite3
 from typing import Tuple
 
+
 class WalCheckpointPassiveRunner:
     @staticmethod
     def run_passive(conn: sqlite3.Connection) -> Tuple[int, int, int]:

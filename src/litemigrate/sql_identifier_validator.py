@@ -1,5 +1,6 @@
 import re
 
+
 class SqlIdentifierValidator:
     IDENT_REGEX = re.compile(r"^[a-zA-Z_][a-zA-Z0-9_]*$")
 
