@@ -15,6 +15,7 @@ from litemigrate.exceptions import (
     UnsupportedTableStructureError,
     ValidationFailureError,
 )
+from litemigrate.impact_summary import ImpactSummary, summarize_impact
 from litemigrate.models import (
     AuditReport,
     CloneStrategy,
@@ -25,12 +26,16 @@ from litemigrate.models import (
     ValidationVerdict,
 )
 from litemigrate.policy import MigrationPolicy
+from litemigrate.reporters import render_audit_markdown
+from litemigrate.schema_diff import format_schema_diff
+from litemigrate.verdict_guidance import VerdictGuidance, get_verdict_guidance
 
 __all__ = [
     "AuditReport",
     "CloneStrategy",
     "ConcurrencyConflictError",
     "DatabaseInspectionReport",
+    "ImpactSummary",
     "LiteMigrateEngine",
     "LiteMigrateError",
     "LockTimeoutError",
@@ -44,5 +49,10 @@ __all__ = [
     "UnsupportedTableStructureError",
     "ValidationFailureError",
     "ValidationVerdict",
+    "VerdictGuidance",
     "__version__",
+    "format_schema_diff",
+    "get_verdict_guidance",
+    "render_audit_markdown",
+    "summarize_impact",
 ]

@@ -34,6 +34,28 @@ class TestCliSummary(unittest.TestCase):
         self.assertIn("LiteMigrate Execution Summary", output)
         self.assertIn("Verdict:       passed", output)
 
+    def test_validate_with_markdown_and_report_remediation(self):
+        import io
+        from contextlib import redirect_stdout
+
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            exit_code = main(["validate", "--db", str(self.db_path), "--migration", str(self.sql_path), "--markdown"])
+        self.assertEqual(exit_code, 0)
+        md_out = buf.getvalue()
+        self.assertIn("LiteMigrate Shadow Validation Summary", md_out)
+        self.assertIn("+ table orders (id)", md_out)
+
+        drop_sql = Path(self.temp_dir.name) / "drop.sql"
+        drop_sql.write_text("DROP TABLE users;")
+        blocked_buf = io.StringIO()
+        with redirect_stdout(blocked_buf):
+            blocked_code = main(["validate", "--db", str(self.db_path), "--migration", str(drop_sql)])
+        self.assertEqual(blocked_code, 1)
+        human_out = blocked_buf.getvalue()
+        self.assertIn("Impact Summary:", human_out)
+        self.assertIn("Remediation Guidance:", human_out)
+
 
 if __name__ == "__main__":
     unittest.main()
