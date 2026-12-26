@@ -1,6 +1,7 @@
 """Table rewrite generator for complex SQLite column migrations."""
 from typing import List
 
+
 def generate_temp_table_migration_sql(table_name: str, common_columns: List[str]) -> str:
     cols = ", ".join(f'"{c}"' for c in common_columns)
     temp_name = f'"{table_name}__old_backup"'

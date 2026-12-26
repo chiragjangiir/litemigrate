@@ -1,5 +1,6 @@
 from litemigrate.migration_checksum_verifier import MigrationChecksumVerifier
 
+
 def test_migration_checksum():
     content = "CREATE TABLE t (id INT);"
     import hashlib

@@ -1,5 +1,5 @@
-from pathlib import Path
 import unittest
+from pathlib import Path
 
 from litemigrate.models import AuditReport, TableSnapshot, ValidationVerdict
 from litemigrate.reporters import render_audit_markdown, render_markdown_summary

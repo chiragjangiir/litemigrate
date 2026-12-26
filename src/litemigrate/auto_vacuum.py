@@ -1,4 +1,7 @@
-def get_auto_vacuum_mode(conn):
+import sqlite3
+
+
+def get_auto_vacuum_mode(conn: sqlite3.Connection) -> str:
     cursor = conn.execute("PRAGMA auto_vacuum;")
     row = cursor.fetchone()
     modes = {0: "NONE", 1: "FULL", 2: "INCREMENTAL"}

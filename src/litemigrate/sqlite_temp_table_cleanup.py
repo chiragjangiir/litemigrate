@@ -1,6 +1,7 @@
 import sqlite3
 from typing import List
 
+
 class SqliteTempTableCleanup:
     @staticmethod
     def cleanup_temp_tables(conn: sqlite3.Connection, prefix: str = "tmp_") -> List[str]:

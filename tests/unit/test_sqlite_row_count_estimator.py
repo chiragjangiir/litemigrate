@@ -1,5 +1,7 @@
 import sqlite3
+
 from litemigrate.sqlite_row_count_estimator import SqliteRowCountEstimator
+
 
 def test_row_count_estimator():
     conn = sqlite3.connect(":memory:")

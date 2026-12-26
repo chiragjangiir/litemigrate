@@ -1,5 +1,6 @@
 import sqlite3
 
+
 class SqliteRecursiveTriggerGuard:
     @staticmethod
     def enable_recursive_triggers(conn: sqlite3.Connection, enable: bool = True) -> bool:

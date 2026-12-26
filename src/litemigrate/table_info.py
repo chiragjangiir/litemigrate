@@ -1,6 +1,7 @@
 """SQLite table xinfo parsing utilities."""
 import sqlite3
-from typing import List, Dict, Any
+from typing import Any, Dict, List
+
 
 def parse_pragma_table_info_extended(conn: sqlite3.Connection, table_name: str) -> List[Dict[str, Any]]:
     cur = conn.cursor()

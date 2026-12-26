@@ -1,5 +1,7 @@
 import unittest
+
 from litemigrate.hooks import MigrationHookRegistry
+
 
 class TestHooks(unittest.TestCase):
     def test_triggers_registered_hooks(self):

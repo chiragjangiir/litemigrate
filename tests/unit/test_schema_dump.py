@@ -1,5 +1,7 @@
 import sqlite3
+
 from litemigrate.schema_dump import dump_schema_sql_normalized
+
 
 def test_dump_schema_sql_normalized():
     conn = sqlite3.connect(":memory:")

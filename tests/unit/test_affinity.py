@@ -1,5 +1,6 @@
 from litemigrate.type_affinity import determine_sqlite_affinity
 
+
 def test_determine_sqlite_affinity():
     assert determine_sqlite_affinity("INTEGER") == "INTEGER"
     assert determine_sqlite_affinity("BIGINT") == "INTEGER"

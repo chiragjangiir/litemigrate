@@ -1,4 +1,7 @@
-def is_json_valid_supported(conn):
+import sqlite3
+
+
+def is_json_valid_supported(conn: sqlite3.Connection) -> bool:
     try:
         cursor = conn.execute("SELECT json_valid('{}');")
         row = cursor.fetchone()

@@ -1,5 +1,7 @@
 import sqlite3
+
 from litemigrate.sqlite_mmap_size_helper import SqliteMmapSizeHelper
+
 
 def test_mmap_size():
     conn = sqlite3.connect(":memory:")

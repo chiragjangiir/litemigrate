@@ -1,6 +1,7 @@
 import re
 from typing import List
 
+
 class CheckConstraintParser:
     CHECK_REGEX = re.compile(r"CHECK\s*\((.+?)\)(?:,|$)", re.IGNORECASE)
 

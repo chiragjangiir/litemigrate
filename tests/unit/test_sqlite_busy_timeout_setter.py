@@ -1,5 +1,7 @@
 import sqlite3
+
 from litemigrate.sqlite_busy_timeout_setter import SqliteBusyTimeoutSetter
+
 
 def test_busy_timeout_setter():
     conn = sqlite3.connect(":memory:")

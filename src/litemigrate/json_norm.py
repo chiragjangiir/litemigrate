@@ -6,7 +6,6 @@ Canonicalizes JSON objects and arrays to ensure deterministic string representat
 from __future__ import annotations
 
 import json
-from typing import Any
 
 
 def canonicalize_json(raw: str | bytes | None) -> str | None:

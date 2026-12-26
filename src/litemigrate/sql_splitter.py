@@ -1,6 +1,6 @@
 """SQL statement splitting helper respecting quotes, comments and semicolons."""
 from __future__ import annotations
-import re
+
 
 def split_sql_statements(sql: str) -> list[str]:
     """Split raw SQL string into distinct executable statements."""

@@ -1,5 +1,7 @@
 import sqlite3
+
 from litemigrate.foreign_key_check import check_foreign_key_violations
+
 
 def test_check_foreign_key_violations():
     conn = sqlite3.connect(":memory:")

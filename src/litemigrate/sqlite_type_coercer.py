@@ -1,5 +1,6 @@
 from typing import Any
 
+
 class SqliteTypeCoercer:
     @staticmethod
     def coerce_for_storage(val: Any) -> Any:

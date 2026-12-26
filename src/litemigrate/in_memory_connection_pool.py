@@ -2,8 +2,9 @@ import sqlite3
 import threading
 from typing import Dict
 
+
 class InMemoryConnectionPool:
-    def __init__(self):
+    def __init__(self) -> None:
         self._pool: Dict[str, sqlite3.Connection] = {}
         self._lock = threading.Lock()
 

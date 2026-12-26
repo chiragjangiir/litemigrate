@@ -1,6 +1,7 @@
 import os
 import unittest
 from pathlib import Path
+
 from litemigrate.config import LiteMigrateConfig
 
 

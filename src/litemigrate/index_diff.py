@@ -1,6 +1,7 @@
 """Index coverage verification for foreign key columns."""
 import sqlite3
-from typing import List, Dict, Any
+from typing import Any, Dict, List
+
 
 def detect_missing_indexes_for_foreign_keys(conn: sqlite3.Connection, table_name: str) -> List[Dict[str, Any]]:
     cur = conn.cursor()
@@ -11,7 +12,7 @@ def detect_missing_indexes_for_foreign_keys(conn: sqlite3.Connection, table_name
         idx_name = idx[1]
         for col_info in cur.execute(f'PRAGMA index_info("{idx_name}");').fetchall():
             indexed_cols.add(col_info[2])
-    
+
     missing = []
     for fk in fks:
         from_col = fk[3]

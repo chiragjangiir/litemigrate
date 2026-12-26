@@ -1,5 +1,7 @@
 import sqlite3
+
 from litemigrate.migration_history import init_history_table, record_migration
+
 
 def test_history_table():
     conn = sqlite3.connect(":memory:")

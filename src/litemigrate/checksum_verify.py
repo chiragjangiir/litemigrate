@@ -1,6 +1,7 @@
 """Checksum verification for SQLite table row count and integrity."""
-import sqlite3
 import hashlib
+import sqlite3
+
 
 def verify_table_row_checksum(conn: sqlite3.Connection, table_name: str) -> str:
     cur = conn.cursor()

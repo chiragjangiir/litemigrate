@@ -1,5 +1,7 @@
 import sqlite3
+
 from litemigrate.batch_statement_runner import BatchStatementRunner
+
 
 def test_batch_statement_runner():
     conn = sqlite3.connect(":memory:")

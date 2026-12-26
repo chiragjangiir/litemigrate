@@ -1,5 +1,7 @@
 import sqlite3
+
 from litemigrate.sqlite_table_column_types import SqliteTableColumnTypes
+
 
 def test_table_column_types():
     conn = sqlite3.connect(":memory:")

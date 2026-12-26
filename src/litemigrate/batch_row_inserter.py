@@ -1,5 +1,6 @@
 import sqlite3
-from typing import List, Tuple, Any
+from typing import Any, List, Tuple
+
 
 class BatchRowInserter:
     @staticmethod

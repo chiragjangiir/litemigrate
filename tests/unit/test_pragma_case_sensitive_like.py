@@ -1,5 +1,7 @@
 import sqlite3
+
 from litemigrate.pragma_case_sensitive_like import PragmaCaseSensitiveLike
+
 
 def test_case_sensitive_like():
     conn = sqlite3.connect(":memory:")

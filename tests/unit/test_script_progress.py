@@ -1,5 +1,7 @@
 import sqlite3
+
 from litemigrate.batch_exec import execute_script_with_progress
+
 
 def test_execute_script_with_progress():
     conn = sqlite3.connect(":memory:")

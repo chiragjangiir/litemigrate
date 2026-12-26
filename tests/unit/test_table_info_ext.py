@@ -1,5 +1,7 @@
 import sqlite3
+
 from litemigrate.table_info import parse_pragma_table_info_extended
+
 
 def test_parse_pragma_table_info_extended():
     conn = sqlite3.connect(":memory:")

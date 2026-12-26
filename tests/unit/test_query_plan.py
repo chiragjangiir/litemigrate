@@ -1,5 +1,7 @@
 import sqlite3
+
 from litemigrate.query_plan import explain_query_plan
+
 
 def test_explain_query_plan():
     conn = sqlite3.connect(":memory:")

@@ -1,5 +1,7 @@
 import unittest
+
 from litemigrate.ascii_table import format_ascii_table
+
 
 class TestAsciiTable(unittest.TestCase):
     def test_format_table(self):

@@ -1,5 +1,7 @@
 import sqlite3
+
 from litemigrate.sqlite_query_only_mode import SqliteQueryOnlyMode
+
 
 def test_query_only_mode():
     conn = sqlite3.connect(":memory:")

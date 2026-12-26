@@ -1,5 +1,7 @@
 import sqlite3
+
 from litemigrate.strict_table_checker import is_strict_table
+
 
 def test_strict_table():
     conn = sqlite3.connect(":memory:")

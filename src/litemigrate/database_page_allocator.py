@@ -1,6 +1,7 @@
 import sqlite3
 from typing import Dict
 
+
 class DatabasePageAllocator:
     @staticmethod
     def get_allocation_stats(conn: sqlite3.Connection) -> Dict[str, int]:

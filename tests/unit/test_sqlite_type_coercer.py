@@ -1,5 +1,6 @@
 from litemigrate.sqlite_type_coercer import SqliteTypeCoercer
 
+
 def test_type_coercer():
     assert SqliteTypeCoercer.coerce_for_storage(True) == 1
     assert SqliteTypeCoercer.coerce_for_storage(False) == 0

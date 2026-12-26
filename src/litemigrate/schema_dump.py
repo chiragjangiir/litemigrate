@@ -1,6 +1,7 @@
 """Normalized SQLite DDL dumper for git-diff tracking."""
 import sqlite3
 
+
 def dump_schema_sql_normalized(conn: sqlite3.Connection) -> str:
     cur = conn.cursor()
     rows = cur.execute(

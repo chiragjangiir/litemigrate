@@ -11,6 +11,9 @@ import time
 from collections.abc import Sequence
 from pathlib import Path
 
+from litemigrate.batch_exec import (
+    execute_script_with_progress as execute_script_with_progress,
+)
 from litemigrate.cloning import create_shadow_database, reject_symlink
 from litemigrate.exceptions import (
     ConcurrencyConflictError,
@@ -360,5 +363,3 @@ class LiteMigrateEngine:
         if isinstance(migration, Sequence):
             return "\n".join(migration)
         raise UnsupportedMigrationTypeError(f"Cannot resolve migration SQL from type {type(migration)}")
-
-from litemigrate.batch_exec import execute_script_with_progress

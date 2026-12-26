@@ -1,6 +1,7 @@
 import sqlite3
 from typing import Tuple
 
+
 class TableRowComparator:
     @staticmethod
     def compare_counts(conn: sqlite3.Connection, table_a: str, table_b: str) -> Tuple[int, int, bool]:

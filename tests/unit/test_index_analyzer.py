@@ -1,6 +1,8 @@
-import unittest
 import sqlite3
+import unittest
+
 from litemigrate.index_analyzer import analyze_table_indexes
+
 
 class TestIndexAnalyzer(unittest.TestCase):
     def test_analyzes_table_indexes(self):

@@ -1,5 +1,6 @@
 import struct
-from typing import Optional, Dict
+from typing import Dict, Optional
+
 
 class WalFrameHeaderParser:
     FRAME_HEADER_SIZE = 24

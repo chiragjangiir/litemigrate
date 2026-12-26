@@ -1,5 +1,6 @@
 import sqlite3
 
+
 class TempStoreDirectoryChecker:
     @staticmethod
     def get_temp_directory(conn: sqlite3.Connection) -> str:

@@ -1,5 +1,5 @@
-import re
 from typing import Set
+
 
 class StrictModeDdlValidator:
     STRICT_TYPES: Set[str] = {"INT", "INTEGER", "REAL", "TEXT", "BLOB", "ANY"}

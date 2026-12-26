@@ -1,5 +1,7 @@
 import sqlite3
+
 from litemigrate.sqlite_index_info_parser import SqliteIndexInfoParser
+
 
 def test_index_info_parser():
     conn = sqlite3.connect(":memory:")

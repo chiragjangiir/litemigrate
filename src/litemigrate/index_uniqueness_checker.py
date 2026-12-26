@@ -1,6 +1,7 @@
 import sqlite3
 from typing import Dict
 
+
 class IndexUniquenessChecker:
     @staticmethod
     def get_indices(conn: sqlite3.Connection, table_name: str) -> Dict[str, bool]:

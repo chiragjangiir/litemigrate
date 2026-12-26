@@ -1,5 +1,7 @@
 import sqlite3
+
 from litemigrate.trigger_manager import list_triggers
+
 
 def test_list_triggers():
     conn = sqlite3.connect(":memory:")

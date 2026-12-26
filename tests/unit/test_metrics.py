@@ -1,5 +1,6 @@
 import time
 import unittest
+
 from litemigrate.metrics import ExecutionTimer, calculate_throughput_rows_per_sec
 
 

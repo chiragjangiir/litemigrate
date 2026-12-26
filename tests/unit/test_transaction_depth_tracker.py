@@ -1,5 +1,6 @@
 from litemigrate.transaction_depth_tracker import TransactionTracker
 
+
 def test_transaction_tracker():
     t = TransactionTracker()
     assert t.depth == 0

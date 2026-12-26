@@ -1,5 +1,6 @@
 import sqlite3
 
+
 class SqliteBusyTimeoutSetter:
     @staticmethod
     def set_timeout_ms(conn: sqlite3.Connection, timeout_ms: int = 5000) -> int:

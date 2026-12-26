@@ -1,5 +1,6 @@
 import sqlite3
 
+
 class SqliteCacheSpillHelper:
     @staticmethod
     def set_cache_spill(conn: sqlite3.Connection, pages: int) -> int:

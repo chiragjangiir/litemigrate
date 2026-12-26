@@ -1,6 +1,8 @@
 """Database health and integrity verification helpers."""
 from __future__ import annotations
+
 import sqlite3
+
 
 def check_database_health(conn: sqlite3.Connection) -> tuple[bool, str]:
     cursor = conn.cursor()

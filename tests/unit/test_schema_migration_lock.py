@@ -1,5 +1,7 @@
 import sqlite3
+
 from litemigrate.schema_migration_lock import SchemaMigrationLock
+
 
 def test_migration_lock():
     conn = sqlite3.connect(":memory:")

@@ -1,5 +1,6 @@
-import sqlite3
 import io
+import sqlite3
+
 
 class InMemoryDbSnapshot:
     @staticmethod
