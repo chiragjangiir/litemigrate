@@ -160,11 +160,18 @@ class TestFingerprint(unittest.TestCase):
         conn = sqlite3.connect(":memory:")
         conn.execute("CREATE TABLE dup_t (id INTEGER PRIMARY KEY, val TEXT);")
         conn.execute("INSERT INTO dup_t VALUES (1, NULL), (2, NULL), (3, 'dup'), (4, 'dup');")
-        t_hash1, col_hashes1 = fingerprint_table_and_columns(conn, dup_t := "dup_t", ("id", "val"))
+        t_hash1, col_hashes1 = fingerprint_table_and_columns(conn, "dup_t", ("id", "val"))
         t_hash2, col_hashes2 = fingerprint_table_and_columns(conn, "dup_t", ("id", "val"))
         self.assertEqual(t_hash1, t_hash2)
         self.assertEqual(col_hashes1, col_hashes2)
         conn.close()
+
+    def test_canonical_cell_bytes_special_floats_and_empty_blobs(self) -> None:
+        """Distinguish empty text vs empty blob and handle infinities consistently."""
+        self.assertNotEqual(canonical_cell_bytes(""), canonical_cell_bytes(b""))
+        self.assertNotEqual(canonical_cell_bytes(float("inf")), canonical_cell_bytes(float("-inf")))
+        self.assertNotEqual(canonical_cell_bytes(1), canonical_cell_bytes("1"))
+        self.assertNotEqual(canonical_cell_bytes(None), canonical_cell_bytes(""))
 
 
 if __name__ == "__main__":

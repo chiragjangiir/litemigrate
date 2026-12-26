@@ -10,8 +10,11 @@ from pathlib import Path
 from litemigrate import __version__
 from litemigrate.engine import LiteMigrateEngine
 from litemigrate.exceptions import ConcurrencyConflictError, LockTimeoutError, SecurityError
+from litemigrate.impact_summary import summarize_impact
 from litemigrate.models import AuditReport, CloneStrategy, ValidationVerdict
 from litemigrate.policy import MigrationPolicy
+from litemigrate.reporters import render_audit_markdown
+from litemigrate.verdict_guidance import get_verdict_guidance
 
 
 def create_parser() -> argparse.ArgumentParser:
@@ -110,6 +113,11 @@ Safety Notes:
         action="store_true",
         help="Print a condensed tabular summary of validation checks.",
     )
+    val_parser.add_argument(
+        "--markdown",
+        action="store_true",
+        help="Print the audit report in GitHub Flavored Markdown format.",
+    )
 
     # 3. apply
     apply_parser = subparsers.add_parser(
@@ -174,6 +182,11 @@ Safety Notes:
         "--json",
         action="store_true",
         help="Output the loaded audit report as normalized JSON.",
+    )
+    report_parser.add_argument(
+        "--markdown",
+        action="store_true",
+        help="Output the loaded audit report in GitHub Flavored Markdown format.",
     )
 
     return parser
@@ -257,6 +270,8 @@ def handle_validate(args: argparse.Namespace) -> int:
 
     if args.json:
         print(report.to_json())
+    elif getattr(args, "markdown", False):
+        print(render_audit_markdown(report))
     elif getattr(args, "summary", False):
         print("── LiteMigrate Execution Summary ──")
         print(f"  Verdict:       {report.verdict.value}")
@@ -337,6 +352,8 @@ def handle_report(args: argparse.Namespace) -> int:
 
     if args.json:
         print(report.to_json())
+    elif getattr(args, "markdown", False):
+        print(render_audit_markdown(report))
     else:
         _print_human_report(report, mode="REPORT")
 
@@ -391,6 +408,14 @@ def _print_human_report(report: AuditReport, mode: str) -> None:
         print(f"  Dropped Schema Objs:   {len(report.dropped_schema_objects)} objects")
         for obj in report.dropped_schema_objects:
             print(f"    • {obj.obj_type.upper()}: {obj.name} (on {obj.tbl_name})")
+
+    print(f"  Impact Summary:        {summarize_impact(report).format_line()}")
+    if report.verdict != ValidationVerdict.PASSED:
+        guidance = get_verdict_guidance(report.verdict)
+        print("\n  Remediation Guidance:")
+        print(f"    {guidance.summary}")
+        for step in guidance.remediation:
+            print(f"    → {step}")
 
     print("═════════════════════════════════════════════════════════════════")
 
