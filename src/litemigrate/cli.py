@@ -13,7 +13,7 @@ from litemigrate.exceptions import ConcurrencyConflictError, LockTimeoutError, S
 from litemigrate.impact_summary import summarize_impact
 from litemigrate.models import AuditReport, CloneStrategy, ValidationVerdict
 from litemigrate.policy import MigrationPolicy
-from litemigrate.reporters import render_audit_markdown
+from litemigrate.reporters import render_audit_html, render_audit_markdown
 from litemigrate.verdict_guidance import get_verdict_guidance
 
 
@@ -118,6 +118,11 @@ Safety Notes:
         action="store_true",
         help="Print the audit report in GitHub Flavored Markdown format.",
     )
+    val_parser.add_argument(
+        "--html",
+        action="store_true",
+        help="Print the audit report as standalone HTML.",
+    )
 
     # 3. apply
     apply_parser = subparsers.add_parser(
@@ -187,6 +192,11 @@ Safety Notes:
         "--markdown",
         action="store_true",
         help="Output the loaded audit report in GitHub Flavored Markdown format.",
+    )
+    report_parser.add_argument(
+        "--html",
+        action="store_true",
+        help="Output the loaded audit report as standalone HTML.",
     )
 
     return parser
@@ -282,6 +292,8 @@ def handle_validate(args: argparse.Namespace) -> int:
         print(report.to_json())
     elif getattr(args, "markdown", False):
         print(render_audit_markdown(report))
+    elif getattr(args, "html", False):
+        print(render_audit_html(report))
     elif getattr(args, "summary", False):
         print("── LiteMigrate Execution Summary ──")
         print(f"  Verdict:       {report.verdict.value}")
@@ -365,6 +377,8 @@ def handle_report(args: argparse.Namespace) -> int:
         print(report.to_json())
     elif getattr(args, "markdown", False):
         print(render_audit_markdown(report))
+    elif getattr(args, "html", False):
+        print(render_audit_html(report))
     else:
         _print_human_report(report, mode="REPORT")
 
