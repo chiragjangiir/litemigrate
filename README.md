@@ -170,14 +170,14 @@ litemigrate inspect --db <path-to-db> [--json]
 ### `litemigrate validate`
 Clones an isolated shadow copy using copy-on-write reflink (APFS on macOS, FICLONE on Linux) or the SQLite Backup API. Executes the migration inside the shadow database and runs a multi-invariant audit.
 ```bash
-litemigrate validate --db <path-to-db> --migration <path-to-sql> [--policy <path-to-policy.json>] [--output report.json] [--json]
+litemigrate validate --db <path-to-db> --migration <path-to-sql> [--policy <path-to-policy.json>] [--output report.json] [--html report.html] [--markdown] [--json]
 ```
 *Guarantees: **The source database is never modified during validation.***
 
 ### `litemigrate apply`
 Validates the migration on the shadow copy first. Requires explicit confirmation (`--confirm` flag or interactive prompt). Creates a timestamped pre-promotion backup file (`.bak`). Acquires SQLite's write reservation (`BEGIN IMMEDIATE`) on the source database, checks the CAS baseline digest to ensure no concurrent writes occurred, applies the migration, and commits atomically.
 ```bash
-litemigrate apply --db <path-to-db> --migration <path-to-sql> --confirm [--policy <path-to-policy.json>] [--output report.json] [--json]
+litemigrate apply --db <path-to-db> --migration <path-to-sql> --confirm [--policy <path-to-policy.json>] [--output report.json] [--html report.html] [--markdown] [--json]
 ```
 
 ### `litemigrate report`
@@ -281,11 +281,25 @@ The automated test suite runs across an 8-platform matrix in GitHub Actions on e
 ## Running the Test Suite
 
 ```bash
-# Run all 62 unit, integration, and adversarial tests
-python3 -m unittest discover -v -s tests -t . -p "test_*.py"
+# Run unit, integration, and adversarial suites via the project environment
+PYTHONPATH=src pytest -q
 
 # Run performance benchmarks
 python3 benchmark.py
+```
+
+---
+
+## GitHub Action (CI Shadow Verification)
+
+Run shadow validation in CI workflows and publish a Markdown audit summary directly to `$GITHUB_STEP_SUMMARY` using the included composite action (`action.yml`):
+
+```yaml
+- uses: chiragjangiir/litemigrate@main
+  with:
+    database: snapshots/app.db
+    migration: migrations/0002_add_index.sql
+    # Optional: policy, output (default: litemigrate-audit.json), python-version (default: "3.11")
 ```
 
 ---
