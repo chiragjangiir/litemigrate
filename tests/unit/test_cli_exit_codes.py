@@ -53,3 +53,33 @@ class TestCliInspectErrorCodes(unittest.TestCase):
                 code = cli.main(["inspect", "--db", "app.db"])
         self.assertEqual(code, 3)
         self.assertIn("Security Error: symlink", stderr.getvalue())
+
+
+class TestCliPolicyAndOutputErrors(unittest.TestCase):
+    def test_missing_policy_file_exits_5_without_traceback(self) -> None:
+        stderr = io.StringIO()
+        with redirect_stderr(stderr):
+            code = cli.main(["validate", "--db", "app.db", "--migration", "m.sql", "--policy", "does-not-exist-policy.json"])
+        self.assertEqual(code, 5)
+        self.assertIn("Error:", stderr.getvalue())
+
+    def test_unwritable_output_path_exits_5(self) -> None:
+        from litemigrate.models import AuditReport
+
+        report = mock.MagicMock(spec=AuditReport)
+        report.to_json.return_value = "{}"
+        stderr = io.StringIO()
+        with mock.patch.object(cli.LiteMigrateEngine, "execute_and_validate", return_value=report):
+            with mock.patch("builtins.open", side_effect=OSError("read-only filesystem")):
+                with redirect_stderr(stderr):
+                    code = cli.main([
+                        "validate",
+                        "--db",
+                        "app.db",
+                        "--migration",
+                        "m.sql",
+                        "--output",
+                        "/nonexistent/report.json",
+                    ])
+        self.assertEqual(code, 5)
+        self.assertIn("Error writing audit report:", stderr.getvalue())

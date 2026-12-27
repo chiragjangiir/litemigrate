@@ -242,11 +242,20 @@ def _report_cli_error(exc: Exception, prefix: str) -> int:
     return 5
 
 
+def _write_report_json(output_path: Path, report: AuditReport) -> int | None:
+    try:
+        with open(output_path, "w", encoding="utf-8") as f:
+            f.write(report.to_json())
+    except OSError as exc:
+        return _report_cli_error(exc, "Error writing audit report")
+    return None
+
+
 def handle_validate(args: argparse.Namespace) -> int:
-    policy = MigrationPolicy.from_file(args.policy) if args.policy else MigrationPolicy()
     strategy = CloneStrategy(args.strategy)
 
     try:
+        policy = MigrationPolicy.from_file(args.policy) if args.policy else MigrationPolicy()
         report = LiteMigrateEngine.execute_and_validate(
             source_db=args.db,
             migration_sql=args.migration,
@@ -265,8 +274,9 @@ def handle_validate(args: argparse.Namespace) -> int:
         return _report_cli_error(exc, "Unexpected error")
 
     if args.output:
-        with open(args.output, "w", encoding="utf-8") as f:
-            f.write(report.to_json())
+        err_code = _write_report_json(args.output, report)
+        if err_code is not None:
+            return err_code
 
     if args.json:
         print(report.to_json())
@@ -286,7 +296,6 @@ def handle_validate(args: argparse.Namespace) -> int:
 
 
 def handle_apply(args: argparse.Namespace) -> int:
-    policy = MigrationPolicy.from_file(args.policy) if args.policy else MigrationPolicy()
     strategy = CloneStrategy(args.strategy)
 
     # Pre-flight check on confirmation
@@ -312,6 +321,7 @@ def handle_apply(args: argparse.Namespace) -> int:
             return 4
 
     try:
+        policy = MigrationPolicy.from_file(args.policy) if args.policy else MigrationPolicy()
         report = LiteMigrateEngine.execute_and_validate(
             source_db=args.db,
             migration_sql=args.migration,
@@ -330,8 +340,9 @@ def handle_apply(args: argparse.Namespace) -> int:
         return _report_cli_error(exc, "Unexpected error")
 
     if args.output:
-        with open(args.output, "w", encoding="utf-8") as f:
-            f.write(report.to_json())
+        err_code = _write_report_json(args.output, report)
+        if err_code is not None:
+            return err_code
 
     if args.json:
         print(report.to_json())
