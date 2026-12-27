@@ -105,7 +105,7 @@ Horizon 3 (Advanced Safety):   Deep AST Analysis
 | **Better Explanations & Remediation** | Horizon 1 | High | Low | Positive | **Implemented (`verdict_guidance.py`)** |
 | **Human-Readable Schema Diffs** | Horizon 1 | High | Low–Med | Neutral | **Implemented (`schema_diff.py`)** |
 | **Migration Impact Summaries** | Horizon 2 | Med–High | Low | Positive | **Implemented (`impact_summary.py`)** |
-| **Audit Report Markdown/HTML** | Horizon 2 | Medium | Medium | Neutral | **Markdown Implemented (`reporters.py`)** |
-| **GitHub Actions CI Integration** | Horizon 2 | Very High | Medium | Positive | **Planned for v0.2.0-beta.1** |
+| **Audit Report Markdown/HTML** | Horizon 2 | Medium | Medium | Neutral | **Implemented (`reporters.py`: Markdown & HTML)** |
+| **GitHub Actions CI Integration** | Horizon 2 | Very High | Medium | Positive | **Composite Action added (`action.yml`)** |
 | **Schema & DDL AST Analysis** | Horizon 3 | Medium | High | Neutral | **Under Research** |
 

@@ -11,9 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Verdict Remediation Guidance (`litemigrate.verdict_guidance`):** Actionable human explanations and remediation steps mapped across every `ValidationVerdict`, surfaced automatically in CLI validation/apply reports and Markdown exports.
 - **Human-Readable Schema Diff (`litemigrate.schema_diff`):** Compact unified column and table diff renderer across baseline and post-migration snapshots.
 - **Migration Impact Summary (`litemigrate.impact_summary`):** Pre/post `ImpactSummary` aggregation for table, column, row, and foreign-key impact counts.
-- **Markdown Audit Report (`--markdown`):** Full GitHub Flavored Markdown audit output combining metrics, impact breakdown, schema diff, and remediation steps for `validate` and `report`.
+- **Markdown & HTML Audit Reports (`--markdown`, `--html`):** GitHub Flavored Markdown and standalone HTML-escaped audit outputs combining metrics, impact breakdown, schema diff, and remediation steps for `validate` and `report`.
+- **Composite GitHub Action (`action.yml`):** Drop-in CI step running `litemigrate validate --markdown` and appending validation summaries to `$GITHUB_STEP_SUMMARY`.
 
 ### Fixed
+- Handled missing `--policy` files and unwritable `--output` report paths cleanly in the CLI with exit code 5 instead of unhandled exceptions.
 - The CLI now returns the documented exit codes instead of reporting an unexpected failure: `SecurityError` exits 3, and `LockTimeoutError` / `ConcurrencyConflictError` exit 2 (previously all three exited 5).
 
 ## [0.1.0-alpha.1] - 2026-11-10
